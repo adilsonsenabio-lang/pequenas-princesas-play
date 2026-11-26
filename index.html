@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pequenas Princesas</title>
+<style>
+:root{--bg:#E9F0EB;--card:#F7FAF8;--ink:#3D2A35;--mut:#7C6B73;--pl:#8B4F63;--on:#fff;--line:#CFDAD2;--bar:#E39AB2;--st:#DCE8E0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E2623;--card:#2A3430;--ink:#F1E8EC;--mut:#B5A9AF;--pl:#E9A0B8;--on:#2A1620;--line:#3C4943;--bar:#E9A0B8;--st:#33423B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1E2623;--card:#2A3430;--ink:#F1E8EC;--mut:#B5A9AF;--pl:#E9A0B8;--on:#2A1620;--line:#3C4943;--bar:#E9A0B8;--st:#33423B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Trebuchet MS',system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+main{max-width:480px;margin:0 auto;padding:12px}
+h1{font-size:20px;margin:4px 0 10px;color:var(--pl);text-align:center}
+.stage{background:var(--st);border-radius:28px;position:relative;text-align:center;padding:8px 8px 12px;overflow:hidden}
+#doll :is(svg,canvas){width:min(62vw,250px);height:auto;display:block;margin:0 auto}
+#doll.hop :is(svg,canvas){animation:hop .5s}
+@keyframes hop{30%{transform:translateY(-14px)}60%{transform:translateY(0)}80%{transform:translateY(-5px)}}
+#nm{font-weight:600;font-size:20px}#md{color:var(--mut);font-size:14px}
+#fxl{position:absolute;inset:0;pointer-events:none}
+.fx{position:absolute;bottom:40%;font-size:26px;animation:rise 1.4s ease-out forwards}
+@keyframes rise{to{transform:translateY(-120px);opacity:0}}
+.panel{background:var(--card);border-radius:24px;padding:14px;margin-top:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.chip,.btn{font:inherit;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:48px}
+.chip[aria-pressed="true"]{background:var(--pl);color:var(--on);border-color:var(--pl)}
+.sw{width:48px;height:48px;border-radius:50%;border:3px solid var(--line);padding:0}
+.sw[aria-pressed="true"]{border-color:var(--pl);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--pl)}
+.lb{font-size:13px;color:var(--mut);margin:8px 0 2px}
+.cats{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:6px}
+.cats .chip{white-space:nowrap}
+input.nmi{font:inherit;width:100%;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px}
+.row{display:flex;gap:8px;margin-top:12px}.row .btn{flex:1;background:var(--pl);color:var(--on);border-color:var(--pl)}
+.row .btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.needs{display:grid;gap:10px}
+.need{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;background:transparent;border:2px solid var(--line);border-radius:18px;padding:10px 14px;font:inherit;color:var(--ink);text-align:left;width:100%}
+.need span.e{font-size:28px;grid-row:span 2}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--bar);border-radius:9px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dc{position:relative;border:2px solid var(--line);border-radius:20px;background:var(--st);text-align:center;padding:6px 6px 8px;font:inherit;color:var(--ink)}
+.dc[aria-current="true"]{border-color:var(--pl)}.dc :is(svg,canvas){width:80%;height:auto}
+.portrait canvas{display:block;margin:0 auto}
+.dc .x{position:absolute;top:4px;right:4px;font-size:12px;border:0;background:var(--card);color:var(--ink);border-radius:12px;padding:4px 8px;font-family:inherit}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;justify-content:center;background:var(--card);border-top:2px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+nav .chip{flex:1;max-width:150px}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--pl);color:var(--on);padding:8px 16px;border-radius:16px;opacity:0;transition:opacity .2s;pointer-events:none}
+nav .chip{padding:8px 4px;font-size:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid3 .dc{font-size:12px;padding:4px}
+.dc[aria-pressed="true"]{border-color:var(--pl);box-shadow:0 0 0 2px var(--pl)}
+:focus-visible{outline:3px solid var(--pl);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#doll.hop :is(svg,canvas),.fx{animation:none}}
+</style></head><body>
+<main>
+<h1>Pequenas Princesas</h1>
+<section class="stage"><div id="doll"></div><div id="nm"></div><div id="md"></div><div id="fxl"></div></section>
+<section class="panel" id="panel"></section>
+</main>
+<div id="toast"></div>
+<nav>
+<button class="chip" data-a="tab" data-v="criar">🎨 Criar</button>
+<button class="chip" data-a="tab" data-v="looks">💖 Looks</button>
+<button class="chip" data-a="tab" data-v="cuidar">🍓 Cuidar</button>
+<button class="chip" data-a="tab" data-v="col">👑 Coleção</button>
+</nav>
+<script>
+window.princessCatalog = {"versao":1,"tamanho":1080,"pecas":[]};
+</script>
+<script>
+function sh(h,a){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=a<0?0:255,t=Math.abs(a);return`rgb(${Math.round(r+(f-r)*t)},${Math.round(g+(f-g)*t)},${Math.round(b+(f-b)*t)})`}
+function pet(d){const c=d.pc,s=sh(c,-.25),k=d.p;let t='',e='';
+if(k==0){t=`<path d="M10 10Q36 4 26 -22Q20 -6 8 -2Z" fill="${s}"/>`;e=`<ellipse cx="-8" cy="-19" rx="4" ry="6" fill="${c}"/><ellipse cx="8" cy="-19" rx="4" ry="6" fill="${c}"/>`}
+if(k==1)e=`<ellipse cx="-6" cy="-27" rx="4" ry="11" fill="${c}"/><ellipse cx="6" cy="-27" rx="4" ry="11" fill="${c}"/><ellipse cx="-6" cy="-26" rx="2" ry="8" fill="#F2B8C6"/><ellipse cx="6" cy="-26" rx="2" ry="8" fill="#F2B8C6"/>`;
+if(k==2)e=`<path d="M-12 -14L-9 -24L-3 -17ZM12 -14L9 -24L3 -17Z" fill="${s}"/>`;
+if(k==3){e=`<path d="M-12 -10L-10 -23L-2 -16ZM12 -10L10 -23L2 -16Z" fill="${c}"/>`;t=`<path d="M12 12Q30 14 26 -6" stroke="${s}" stroke-width="5" fill="none" stroke-linecap="round"/>`}
+const f=k==2?`<circle cx="-5" cy="-7" r="5" fill="#fff"/><circle cx="5" cy="-7" r="5" fill="#fff"/><circle cx="-5" cy="-7" r="2.3" fill="#222"/><circle cx="5" cy="-7" r="2.3" fill="#222"/><path d="M-2 -2L2 -2L0 2Z" fill="#E8A33D"/>`:`<circle cx="-5" cy="-7" r="2" fill="#222"/><circle cx="5" cy="-7" r="2" fill="#222"/><ellipse cx="0" cy="-3" rx="2" ry="1.4" fill="#7a3b3b"/>`;
+return`<g transform="translate(100 178)">${t}<ellipse cx="0" cy="8" rx="14" ry="12" fill="${c}"/>${e}<circle cx="0" cy="-6" r="13" fill="${c}"/><ellipse cx="0" cy="-1" rx="7" ry="5" fill="#fff" opacity=".35"/>${f}</g>`}
+function placeholderDoll(d,m,sl){const hc=d.hc,hd=sh(hc,-.25),dr=d.dc,sd=sh(dr,.5),ac=d.ac,mood=sl?'z':m<30?'sad':m>70?'happy':'ok';
+let g='';for(let i=0;i<40;i++)g+=`<circle cx="${12+(i*47%176)}" cy="${222+(i*31%26)}" r="${2+(i%3)*.6}" fill="${i%3?'#7FA66A':'#5E8F55'}" opacity=".8"/>`;
+let bk='',fr=`<path d="M49 96Q48 40 100 40Q152 40 151 96Q140 72 112 66Q100 76 84 68Q58 74 49 96Z" fill="${hc}"/>`;
+if(d.h==0){bk=`<ellipse cx="100" cy="98" rx="62" ry="54" fill="${hc}"/><circle cx="48" cy="118" r="17" fill="${hc}"/><circle cx="152" cy="118" r="17" fill="${hc}"/><path d="M48 112a7 7 0 1 1 7 7M152 112a7 7 0 1 0-7 7" stroke="${hd}" stroke-width="3" fill="none" stroke-linecap="round"/>`;fr+=`<path d="M88 54a13 13 0 1 1 13 13 8 8 0 1 1-8-8" stroke="${hd}" stroke-width="3" fill="none" stroke-linecap="round"/>`}
+if(d.h==1){bk=`<ellipse cx="100" cy="98" rx="56" ry="52" fill="${hc}"/><g fill="${hc}" stroke="${hd}" stroke-width="2"><circle cx="148" cy="136" r="10"/><circle cx="150" cy="154" r="10"/><circle cx="148" cy="172" r="10"/></g><path d="M144 182l6 16 6-16z" fill="${dr}"/>`;fr=`<path d="M49 96Q48 40 100 40Q152 40 151 96Q146 76 128 66Q96 80 70 70Q54 78 49 96Z" fill="${hc}"/>`}
+if(d.h==2)bk=`<circle cx="100" cy="36" r="21" fill="${hc}"/><circle cx="100" cy="36" r="9" fill="none" stroke="${hd}" stroke-width="3"/><ellipse cx="100" cy="98" rx="56" ry="52" fill="${hc}"/>`;
+if(d.h==3){bk=`<path d="M44 96Q38 200 62 214L138 214Q162 200 156 96Q150 40 100 40Q50 40 44 96Z" fill="${hc}"/>`;fr+=`<path d="M100 42L100 62" stroke="${hd}" stroke-width="2"/>`}
+let body=`<ellipse cx="70" cy="158" rx="${d.d==2?15:12}" ry="${d.d==2?15:14}" fill="${dr}"/><ellipse cx="130" cy="158" rx="${d.d==2?15:12}" ry="${d.d==2?15:14}" fill="${dr}"/><path d="M72 146Q62 200 42 230H158Q138 200 128 146Z" fill="${dr}"/>`;
+if(d.d==0)body+=`<path d="M46 222H154" stroke="${sd}" stroke-width="4" stroke-dasharray="2 6" stroke-linecap="round"/>`;
+if(d.d==1)body+=`<path d="M84 150Q80 200 70 230H130Q120 200 116 150Z" fill="#fff" opacity=".92"/><path d="M92 156l8 6 8-6-4 10h-8z" fill="${sd}"/>`;
+if(d.d==2){for(let x=48;x<=152;x+=14)body+=`<circle cx="${x}" cy="228" r="8" fill="${sd}"/>`;body+=`<ellipse cx="100" cy="146" rx="22" ry="7" fill="${sd}"/>`}
+const bw=(x,y)=>`<path d="M${x-6} ${y-5}l6 5-6 5zM${x+6} ${y-5}l-6 5 6 5z" fill="${ac}"/><circle cx="${x}" cy="${y}" r="3" fill="${sh(ac,-.2)}"/>`;
+const ex=x=>{const c='#4a2e2a';if(sl||d.e==0)return`<path d="M${x-9} 98Q${x} 107 ${x+9} 98" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+if(d.e==1)return`<ellipse cx="${x}" cy="99" rx="6" ry="8" fill="#2a1c1c"/><circle cx="${x-2}" cy="96" r="2.2" fill="#fff"/>`;
+return`<ellipse cx="${x}" cy="99" rx="8" ry="10" fill="${d.ec}"/><ellipse cx="${x}" cy="100" rx="4.5" ry="6" fill="#1d1414"/><circle cx="${x-3}" cy="95" r="3" fill="#fff"/><circle cx="${x+3}" cy="103" r="1.6" fill="#fff"/>`};
+const br=mood=='sad'?`<path d="M74 88L90 83M110 83L126 88" stroke="${hd}" stroke-width="2.5" stroke-linecap="round"/>`:`<path d="M73 86Q82 81 91 86M109 86Q118 81 127 86" stroke="${hd}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+const mo={z:'<ellipse cx="100" cy="117" rx="3" ry="2.6" fill="#d98f8f"/>',sad:'<path d="M94 119Q100 111 106 119" stroke="#a5575f" stroke-width="2.6" fill="none" stroke-linecap="round"/>',ok:'<path d="M93 113Q100 120 107 113" stroke="#a5575f" stroke-width="2.6" fill="none" stroke-linecap="round"/>',happy:'<path d="M92 111Q100 127 108 111Z" fill="#c85a6a"/>'}[mood];
+let ao='';
+if(d.a==1)ao=`<path d="M76 50l8-14 8 10 8-16 8 16 8-10 8 14z" fill="${ac}" stroke="${sh(ac,-.3)}" stroke-width="2" stroke-linejoin="round"/>`;
+if(d.a==2)ao=`<path d="M52 82Q56 42 100 40Q144 42 148 82" stroke="${ac}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+if(d.a==3){for(let i=0;i<5;i++){const a=i*1.2566;ao+=`<circle cx="${132+8*Math.cos(a)}" cy="${54+8*Math.sin(a)}" r="6" fill="${ac}"/>`}ao+='<circle cx="132" cy="54" r="4" fill="#F7D26B"/>'}
+if(d.a==4)ao=bw(128,52);
+return`<svg viewBox="0 0 200 250" aria-hidden="true"><ellipse cx="100" cy="236" rx="92" ry="16" fill="#9CC48A" opacity=".55"/>${g}${bk}${body}<ellipse cx="100" cy="98" rx="50" ry="46" fill="${d.sk}"/><ellipse cx="68" cy="110" rx="9" ry="6" fill="#f08a8a" opacity=".45"/><ellipse cx="132" cy="110" rx="9" ry="6" fill="#f08a8a" opacity=".45"/>${ex(82)}${ex(118)}${br}${mo}${fr}${ao}${pet(d)}<circle cx="86" cy="180" r="6" fill="${d.sk}"/><circle cx="114" cy="180" r="6" fill="${d.sk}"/>${sl?'<text x="148" y="36" font-size="20" fill="#7C6B73">z</text>':''}</svg>`}
+
+</script>
+<script>
+(function () {
+  const catalog = window.princessCatalog;
+  const size = catalog.tamanho;
+  const layers = [
+    ['cenario'], ['base_gramado'], ['cabelo_tras', 'h', 'hc'],
+    ['corpo_vestido', 'd', 'dc'], ['cabeca', null, 'sk'], ['bochechas'],
+    ['olhos', 'e', 'ec'], ['sobrancelhas', null, 'hc'], ['boca', 'boca'],
+    ['cabelo_frente', 'h', 'hc'], ['acessorio', 'a', 'ac'],
+    ['bichinho', 'p', 'pc'], ['maos', null, 'sk'], ['efeitos']
+  ];
+  const categories = {h: 'cabelo_frente', d: 'corpo_vestido', e: 'olhos',
+    boca: 'boca', a: 'acessorio', p: 'bichinho'};
+  const required = new Set(['cabelo_tras', 'corpo_vestido', 'cabeca', 'olhos',
+    'boca', 'cabelo_frente', 'bichinho', 'maos']);
+  const pieces = new Map(layers.map(([name]) => [name, []]));
+  const images = new Map();
+  const composites = new Map();
+
+  for (const piece of catalog.pecas) pieces.get(piece.camada).push(piece);
+
+  const available = piece => !piece.desbloqueio || piece.desbloqueio === 'livre';
+  const valueOf = piece => piece.legado ?? piece.selecao ?? piece.id;
+  const ready = Promise.all([...new Set(catalog.pecas.map(piece => piece.arquivo))].map(path =>
+    new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => {
+        if (img.naturalWidth === size && img.naturalHeight === size) images.set(path, img);
+        resolve();
+      };
+      img.onerror = resolve;
+      img.src = path;
+    })
+  ));
+
+  function choices(key, legacy) {
+    if (!categories[key]) return legacy.map((label, index) => ({
+      label, value: label.startsWith('#') ? label : index
+    }));
+
+    const result = new Map(legacy.map((label, index) => [index, label]));
+    for (const piece of pieces.get(categories[key])) {
+      if ((piece.humor && piece.humor !== 'normal') || !available(piece) || !images.has(piece.arquivo)) continue;
+      result.set(valueOf(piece), piece.nome);
+    }
+    return Array.from(result, ([value, label]) => ({value, label}));
+  }
+
+  function select(name, key, doll, mood) {
+    const candidates = pieces.get(name).filter(available);
+    const normal = piece => !piece.humor || piece.humor === 'normal';
+    const initial = candidates.find(normal);
+    const value = key ? doll[key] ?? (initial && valueOf(initial)) : null;
+    const matching = key ? candidates.filter(piece => valueOf(piece) === value) : candidates;
+    return matching.find(piece => piece.humor === mood) ||
+      matching.find(normal);
+  }
+
+  function compose(doll, mood) {
+    const stack = [];
+    for (const [name, key, colorKey] of layers) {
+      if (name === 'acessorio' && doll.a === 0) continue;
+      const piece = select(name, key, doll, mood);
+      if (!piece) {
+        if (required.has(name) || (name === 'acessorio' && doll.a !== 0)) return null;
+        continue;
+      }
+      const img = images.get(piece.arquivo);
+      if (!img) return null;
+      const color = piece.recolorivel && /^#[0-9a-f]{6}$/i.test(doll[colorKey])
+        ? doll[colorKey] : null;
+      stack.push({img, color, path: piece.arquivo});
+    }
+
+    const signature = JSON.stringify(stack.map(({path, color}) => [path, color]));
+    if (composites.has(signature)) return composites.get(signature);
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    const tint = document.createElement('canvas');
+    tint.width = tint.height = size;
+    const ink = tint.getContext('2d');
+
+    for (const {img, color} of stack) {
+      if (!color || !ink) {
+        ctx.drawImage(img, 0, 0);
+        continue;
+      }
+      ink.clearRect(0, 0, size, size);
+      ink.drawImage(img, 0, 0);
+      ink.globalCompositeOperation = 'multiply';
+      ink.fillStyle = color;
+      ink.fillRect(0, 0, size, size);
+      ink.globalCompositeOperation = 'destination-in';
+      ink.drawImage(img, 0, 0);
+      ink.globalCompositeOperation = 'source-over';
+      ctx.drawImage(tint, 0, 0);
+    }
+    if (composites.size >= 6) composites.delete(composites.keys().next().value);
+    composites.set(signature, canvas);
+    return canvas;
+  }
+
+  function drawInto(host, doll, average, sleeping = false) {
+    const mood = sleeping ? 'dormindo' : average < 30 ? 'triste' : average > 70 ? 'feliz' : 'normal';
+    const composite = compose(doll, mood);
+    if (!composite) {
+      const fallback = {...doll};
+      for (const [key, limit] of Object.entries({h: 4, e: 3, d: 3, a: 5, p: 4})) {
+        if (!Number.isInteger(doll[key]) || doll[key] < 0 || doll[key] >= limit) fallback[key] = 0;
+      }
+      host.innerHTML = placeholderDoll(fallback, average, sleeping);
+      return;
+    }
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    host.replaceChildren(canvas);
+    const pixels = Math.min(size, Math.max(1, Math.round(canvas.clientWidth * (window.devicePixelRatio || 1))));
+    canvas.width = canvas.height = pixels;
+    canvas.getContext('2d').drawImage(composite, 0, 0, pixels, pixels);
+  }
+
+  window.DollArt = {ready, choices, drawInto};
+})();
+
+</script>
+<script>
+const ND={f:['🍓','Comida','comer'],b:['🛁','Banho','um banho'],s:['😴','Sono','dormir'],c:['💗','Carinho','carinho'],p:['🎈','Brincar','brincar']};
+const RATE={f:5,b:3.5,s:3,c:4,p:5};
+function decay(){const now=Date.now();S.dolls.forEach(d=>{const ms=Math.min(now-(d.t||now),36e5);for(const k in RATE)d.n[k]=clamp(d.n[k]-ms/6e4*RATE[k],0,100);d.t=now})}
+
+</script>
+<script>
+const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=a=>a[Math.random()*a.length|0];
+const SK=['#FBE3D3','#F6D2B8','#EBBB98','#D49B74','#A9704D','#7A4B33'];
+const HC=['#C9A24A','#E6C877','#6B4226','#3B2417','#B5532F','#E8B9C5','#9C8FD0','#2B2B3A'];
+const EC=['#5B3A29','#2E5E8C','#3F8F5F','#7A4AA8','#C0577A','#222222'];
+const DC=['#8B4F63','#6FA8DC','#E9A0B8','#7CB07A','#B9A7D6','#F2C46B','#D9695F','#4E6E8E'];
+const PCOL=['#B5703F','#F4EFE8','#D9A066','#9A98A6','#E8B9C5'];
+const HS=['Cachinhos','Trança','Coque','Longo'],ES=['Fechados','Redondos','Brilhantes'],DS=['Rodado','Avental','Babado'],AS=['Nenhum','Tiara','Faixa','Flor','Laço'],PS=['Esquilo','Coelho','Coruja','Gatinho'];
+function mk(r){const d={name:'Princesa',h:0,hc:HC[0],sk:SK[0],e:1,ec:EC[0],boca:null,d:0,dc:DC[0],a:2,ac:DC[0],p:0,pc:PCOL[0],n:{f:80,b:80,s:80,c:80,p:80},t:Date.now()};
+if(r)Object.assign(d,{h:Math.random()*4|0,hc:pick(HC),sk:pick(SK),e:Math.random()*3|0,ec:pick(EC),d:Math.random()*3|0,dc:pick(DC),a:Math.random()*5|0,ac:pick(DC),p:Math.random()*4|0,pc:pick(PCOL)});return d}
+let S;
+try{S=JSON.parse(localStorage.getItem('pp1'))}catch(e){}
+if(!S||!S.dolls||!S.dolls.length)S={dolls:[mk()],cur:0};
+S.looks=S.looks||[];
+const KEYS=['h','hc','sk','e','ec','boca','d','dc','a','ac','p','pc'],GRP=[['h','hc'],['sk'],['e','ec','boca'],['d','dc'],['a','ac'],['p','pc']];
+const PRE=[
+{nm:'Mel',h:0,hc:HC[0],sk:SK[0],e:0,d:0,dc:DC[0],a:2,ac:DC[0],p:0,pc:PCOL[0]},
+{nm:'Trança',h:1,hc:HC[1],sk:SK[0],e:0,d:2,dc:DC[4],a:0,p:3,pc:PCOL[1]},
+{nm:'Flor',h:3,hc:HC[3],sk:SK[3],e:1,d:0,dc:DC[6],a:3,ac:DC[2],p:3,pc:PCOL[3]},
+{nm:'Coque',h:2,hc:HC[3],sk:SK[2],e:0,d:1,dc:DC[1],a:4,ac:DC[0],p:1,pc:PCOL[1]},
+{nm:'Ruiva',h:3,hc:HC[4],sk:SK[0],e:2,ec:EC[2],d:0,dc:DC[3],a:1,ac:DC[5],p:2,pc:PCOL[2]},
+{nm:'Cachos',h:0,hc:HC[2],sk:SK[4],e:1,d:1,dc:DC[7],a:1,ac:DC[5],p:0,pc:PCOL[0]}];
+const allLooks=()=>PRE.concat(S.looks);
+const lookDoll=l=>Object.assign(mk(),l,{name:l.nm||'Princesa'});
+function applyLook(l){const d=cur(),b=mk();KEYS.forEach(k=>d[k]=l[k]!==undefined?l[k]:b[k])}
+function mix(A,B){const a=Object.assign(mk(),A),b=Object.assign(mk(),B),pk=GRP.map(()=>Math.random()<.5);if(pk.every(x=>x)||pk.every(x=>!x)){const j=Math.random()*6|0;pk[j]=!pk[j]}const r={};GRP.forEach((g,i)=>g.forEach(k=>r[k]=(pk[i]?a:b)[k]));return r}
+const cur=()=>S.dolls[S.cur],avg=d=>Object.values(d.n).reduce((a,b)=>a+b,0)/5;
+const save=()=>{try{localStorage.setItem('pp1',JSON.stringify(S))}catch(e){}};
+
+</script>
+<script>
+const CATS=[{t:'💇 Cabelo',r:[['Estilo','h',HS],['Cor','hc',HC]]},{t:'🙂 Rosto',r:[['Pele','sk',SK],['Olhos','e',ES],['Cor dos olhos','ec',EC],['Boca','boca',[]]]},{t:'👗 Vestido',r:[['Modelo','d',DS],['Cor','dc',DC]]},{t:'🎀 Enfeite',r:[['Enfeite','a',AS],['Cor','ac',DC]]},{t:'🐿️ Bichinho',r:[['Bichinho','p',PS],['Cor','pc',PCOL]]}];
+let tab="criar",cat=0,sleepUntil=0,delArm=-1,mixSel=[],lastPair=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function stage(){const d=cur(),sl=Date.now()<sleepUntil;DollArt.drawInto($('#doll'),d,avg(d),sl);$('#nm').textContent=d.name||'Princesa';const low=Object.entries(d.n).sort((a,b)=>a[1]-b[1])[0];$('#md').textContent=sl?'Dormindo…':low[1]<35?'Quer '+ND[low[0]][2]:'Está feliz'}
+function panel(){const d=cur(),p=$('#panel');
+document.querySelectorAll('nav .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==tab));
+if(tab=='criar'){const c=CATS[cat];let h=`<input class="nmi" id="ni" maxlength="14" value="${esc(d.name)}" aria-label="Nome da princesa" placeholder="Nome da princesa"><div class="cats">${CATS.map((x,i)=>`<button class="chip" data-a="cat" data-v="${i}" aria-pressed="${i==cat}">${x.t}</button>`).join('')}</div>`;
+for (const [label, key, legacy] of c.r) {
+  const options = DollArt.choices(key, legacy);
+  if (!options.length) continue;
+  h += `<div class="lb">${label}</div><div class="chips">${options.map(({label: name, value}, index) => {
+    const selected = d[key] === value || (key === "boca" && d[key] == null && index === 0);
+    const data = `data-a="set" data-k="${key}" data-v="${index}" aria-pressed="${selected}"`;
+    return name.startsWith("#") && legacy.includes(name)
+      ? `<button class="sw" style="background:${name}" aria-label="${label} ${index + 1}" ${data}></button>`
+      : `<button class="chip" ${data}>${esc(name)}</button>`;
+  }).join("")}</div>`;
+}
+h+='<div class="row"><button class="btn alt" data-a="rnd">Surpresa</button><button class="btn" data-a="new">Nova princesa</button></div>';p.innerHTML=h;
+$('#ni').oninput=e=>{d.name=e.target.value;$('#nm').textContent=d.name||'Princesa';save()}}
+if(tab=='cuidar')p.innerHTML='<div class="needs">'+Object.keys(ND).map(k=>`<button class="need" data-a="act" data-v="${k}"><span class="e">${ND[k][0]}</span><b>${ND[k][1]}</b><div class="bar"><i style="width:${d.n[k]}%"></i></div></button>`).join('')+'</div>';
+if(tab=='looks'){const L=allLooks();p.innerHTML='<div class="lb">Toque em 1 look para vestir. Toque em 2 para misturar.</div><div class="grid3">'+L.map((l,i)=>`<button class="dc" data-a="look" data-v="${i}" aria-pressed="${mixSel.includes(i)}"><div class="portrait"></div><div>${esc(l.nm||'Look')}</div></button>`).join('')+'</div><div class="row"><button class="btn alt" data-a="again">🎲 Misturar de novo</button><button class="btn" data-a="savelook">💾 Guardar look</button></div>'}
+if(tab=='col')p.innerHTML='<div class="grid">'+S.dolls.map((x,i)=>`<div style="position:relative"><button class="dc" style="width:100%" data-a="pick" data-v="${i}" aria-current="${i==S.cur}"><div class="portrait"></div><div>${esc(x.name||'Princesa')}</div></button><button class="x" style="position:absolute;top:6px;right:6px;border:0;border-radius:12px;padding:4px 8px;font:inherit;font-size:12px;background:var(--card);color:var(--ink)" data-a="del" data-v="${i}">${delArm==i?'Apagar?':'×'}</button></div>`).join('')+'</div><div class="row"><button class="btn" data-a="new">Nova princesa</button></div>';
+const thumbnails = tab === 'looks' ? allLooks().map(lookDoll) : tab === 'col' ? S.dolls : [];
+p.querySelectorAll('.portrait').forEach((host, index) => {
+  const doll = thumbnails[index];
+  DollArt.drawInto(host, doll, tab === 'looks' ? 80 : avg(doll));
+});
+}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,1800)}
+function fx(e){for(let i=0;i<4;i++){const s=document.createElement('span');s.className='fx';s.textContent=e;s.style.left=(25+Math.random()*50)+'%';s.style.animationDelay=i*.12+'s';$('#fxl').appendChild(s);setTimeout(()=>s.remove(),1700)}}
+function hop(){const e=$('#doll');e.classList.remove('hop');void e.offsetWidth;e.classList.add('hop')}
+function newDoll(){if(S.dolls.length>=8)return toast('Limite de 8 princesas');S.dolls.push(mk(true));S.cur=S.dolls.length-1;S.dolls[S.cur].name='Princesa '+S.dolls.length;tab='criar';cat=0;stage();panel();save()}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,d=cur();
+if(a=='tab'){tab=v;delArm=-1;panel()}
+else if(a=='cat'){cat=+v;panel()}
+else if(a=='set'){const option=CATS[cat].r.find(([,key])=>key===b.dataset.k);const choice=option&&DollArt.choices(option[1],option[2])[+v];if(!choice)return;d[b.dataset.k]=choice.value;stage();panel();save();hop()}
+else if(a=='rnd'){const{name,n,t}=d;Object.assign(d,mk(true),{name,n,t});stage();panel();save();hop()}
+else if(a=='new')newDoll();
+else if(a=='look'){const i=+v,L=allLooks();if(mixSel.length==1&&mixSel[0]!=i){const A=L[mixSel[0]],B=L[i];lastPair=[A,B];applyLook(mix(A,B));mixSel=[];fx('✨')}else{mixSel=[i];applyLook(L[i])}stage();panel();save();hop()}
+else if(a=='again'){if(!lastPair)return toast('Toque em dois looks');applyLook(mix(lastPair[0],lastPair[1]));fx('✨');stage();hop();save()}
+else if(a=='savelook'){if(S.looks.length>=12)return toast('Limite de 12 looks');const l={nm:d.name||'Meu look'};KEYS.forEach(k=>l[k]=d[k]);S.looks.push(l);panel();save();toast('Look guardado')}
+else if(a=='act'){d.n[v]=clamp(d.n[v]+30,0,100);if(v=='s'){sleepUntil=Date.now()+3500;setTimeout(stage,3600)}else hop();fx(ND[v][0]);stage();panel();save()}
+else if(a=='pick'){S.cur=+v;tab='criar';delArm=-1;stage();panel();save()}
+else if(a=='del'){if(S.dolls.length<2)return toast('Mantenha ao menos uma princesa');if(delArm==+v){S.dolls.splice(+v,1);S.cur=clamp(S.cur,0,S.dolls.length-1);delArm=-1;stage();save()}else delArm=+v;panel()}});
+decay();stage();panel();
+DollArt.ready.then(()=>{stage();if(tab!=='criar'||document.activeElement?.id!=='ni')panel()});
+setInterval(()=>{decay();stage();if(tab=='cuidar')panel();save()},5000);
+
+</script>
+</body></html>
