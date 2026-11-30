@@ -1,0 +1,10 @@
+# Estado compartilhado — pequenas-princesas-play
+
+- Inicialização do protocolo v1: 2026-11-29.
+- Estado inicial: Repositório separado; papel exato e relação com Princesas ainda não verificados. Antes de qualquer alteração funcional, confirmar se é publicação, protótipo ou fonte principal. Não replicar mudanças de outros repos automaticamente.
+- Última tarefa: configuração documental da colaboração ChatGPT/Codex; nenhuma alteração funcional solicitada nesta etapa.
+- Implementação e testes do jogo: não executados nesta configuração.
+- Próxima ação: consultar Issues e histórico, selecionar tarefa autorizada e registrar entrega no PR.
+
+## Atualização pelos agentes
+Registre data, Issue/PR, branch/SHA, estado, testes reais, decisões e pendências. Não confunda proposta com trabalho concluído.
